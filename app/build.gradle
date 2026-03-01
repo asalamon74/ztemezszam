@@ -5,7 +5,7 @@ plugins {
 apply plugin: 'com.android.application'
 apply plugin: 'de.undercouch.download'
 
-project.ext.versionName = "1.00.11"
+project.ext.versionName = "1.00.12"
 project.ext.packageName = "info.melda.sala.zetemezszam"
 project.archivesBaseName = "${packageName}.ZeteMezszam-${versionName}"
 
