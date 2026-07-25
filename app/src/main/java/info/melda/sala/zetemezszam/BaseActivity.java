@@ -274,7 +274,7 @@ public abstract class BaseActivity extends AppCompatActivity {
             Log.d("UpdateReceiver", "onReceived");
             Integer result = UpdaterService.UPDATER_FAIL;
             if (intent.getExtras() != null) {
-                result = (Integer) intent.getExtras().get("result");
+                result = intent.getExtras().getInt("result");
             }
             if( result == null ) {
                 result = UpdaterService.UPDATER_FAIL;
