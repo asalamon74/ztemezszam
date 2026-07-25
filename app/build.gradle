@@ -5,8 +5,11 @@ plugins {
 apply plugin: 'com.android.application'
 apply plugin: 'de.undercouch.download'
 
-project.ext.versionName = "1.00.12"
-project.ext.packageName = "info.melda.sala.zetemezszam"
+project.ext {
+    versionName = "1.00.13"
+    versionCode = 10013
+    packageName = "info.melda.sala.zetemezszam"
+}
 project.archivesBaseName = "${packageName}.ZeteMezszam-${versionName}"
 
 allprojects {
@@ -18,14 +21,21 @@ allprojects {
 
 android {
     namespace "info.melda.sala.zetemezszam"
-    compileSdkVersion 35
+    compileSdkVersion 36
 //    buildToolsVersion '34.0.0'
 
     defaultConfig {
         applicationId "${packageName}"
+        versionCode project.ext.versionCode
+        versionName project.ext.versionName
         minSdkVersion 15
-        targetSdkVersion 35
+        targetSdkVersion 36
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
 
     signingConfigs {
@@ -60,7 +70,7 @@ dependencies {
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
 }
 
-task updatePlayerInfo(type: Download) {
+tasks.register('updatePlayerInfo', de.undercouch.gradle.tasks.download.Download) {
     group = "Update"
     src ([
             'https://sala.melda.info/mezszam/seasons.csv',
